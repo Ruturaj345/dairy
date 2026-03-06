@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create User</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+
+<!-- Font Awesome for Eye Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f4f8fb;
+}
+
+.header {
+  background: linear-gradient(to right, #00b4db, #0083b0);
+  padding: 25px;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 25px 0 15px;
+  color: #0083b0;
+  border-bottom: 2px solid #e6f3f9;
+  padding-bottom: 5px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 15px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #00b4db;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #00b4db;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:hover { background: #0083b0; }
+
+.ts-control { border-radius: 8px !important; padding: 8px !important; }
+.ts-dropdown { border-radius: 10px !important; }
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.password-wrapper i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+}
+
+.password-wrapper i:hover {
+  color: #00b4db;
+}
+
+
+/* -------- TOAST STYLE -------- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: -350px;
+  min-width: 280px;
+  padding: 14px 20px;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: right 0.4s ease;
+  z-index: 9999;
+}
+
+.toast.show { right: 20px; }
+.toast.success { background: #28a745; }
+.toast.error { background: #dc3545; }
+
+
+@media(max-width:600px){
+  .row { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Create New User</h1>
+  <p>Fill complete details to create & invite user</p>
+</div>
+
+<div class="container">
+
+<form id="createUserForm">
+
+<div class="section-title">Personal Information</div>
+
+<div class="row">
+  <div class="form-group">
+    <label>First Name *</label>
+    <input type="text" id="first_name" placeholder="Enter first name" required>
+  </div>
+
+  <div class="form-group">
+    <label>Middle Name</label>
+    <input type="text" id="middle_name" placeholder="Enter middle name (optional)">
+  </div>
+
+  <div class="form-group">
+    <label>Last Name *</label>
+    <input type="text" id="last_name" placeholder="Enter last name" required>
+  </div>
+</div>
+
+<div class="row">
+  <div class="form-group">
+    <label>Gender *</label>
+    <select id="gender">
+      <option value="">Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Birth Date</label>
+    <input type="date" id="birth_date" >
+  </div>
+</div>
+
+<div class="section-title">Contact Information</div>
+
+<div class="row">
+  <div class="form-group">
+    <label>Phone *</label>
+    <input type="text" id="phone" placeholder="Enter mobile number" required>
+  </div>
+
+  <div class="form-group">
+    <label>Email *</label>
+    <input type="email" id="email" placeholder="Enter email address" required>
+  </div>
+</div>
+
+<div class="form-group">
+  <label>Address</label>
+  <input type="text" id="address" placeholder="Enter complete address">
+</div>
+
+<div class="section-title">System & Role Details</div>
+
+<div class="row">
+  <div class="form-group">
+    <label>Password *</label>
+    <div class="password-wrapper">
+      <input type="password" id="password" placeholder="Enter temporary password" required>
+      <i class="fa-solid fa-eye" id="togglePassword"></i>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Client *</label>
+    <select id="client_id">
+      <option value="">Select Client</option>
+    </select>
+  </div>
+</div>
+
+<div class="row">
+  <div class="form-group">
+    <label>Role *</label>
+    <select id="role_id">
+      <option value="">Select Role</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Shift *</label>
+    <select id="shift_id">
+      <option value="">Select Shift</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Joining Date</label>
+    <input type="date" id="joining_date">
+  </div>
+</div>
+
+
+
+<button type="submit">Create User</button>
+
+</form>
+
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+const baseUrl = "http://localhost:8000";
+const page = 1;
+const limit = 100;
+
+new TomSelect("#gender");
+
+function showToast(message, type="success"){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.className = `toast ${type}`;
+  setTimeout(()=> toast.classList.add("show"),100);
+  setTimeout(()=> toast.classList.remove("show"),3000);
+}
+
+async function loadDropdown(url, elementId, labelKey){
+  try{
+    const res = await fetch(url);
+    const result = await res.json();
+    const select = document.getElementById(elementId);
+
+    if(result.status_code === 200){
+      result.data.forEach(item=>{
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item[labelKey];
+        select.appendChild(option);
+      });
+    }
+
+    new TomSelect(`#${elementId}`);
+
+  }catch(err){
+    showToast("Failed to load "+elementId,"error");
+  }
+}
+  loadDropdown(`${baseUrl}/dairy/api/client?page=${page}&limit=${limit}`, "client_id", "client_name");
+
+  document.getElementById("client_id").addEventListener("change", async function () {
+
+    const clientId = this.value;
+
+    if (!clientId) return;
+
+    document.getElementById("role_id").innerHTML = '<option value="">Select Role</option>';
+    document.getElementById("shift_id").innerHTML = '<option value="">Select Shift</option>';
+
+    await loadDropdown(
+      `${baseUrl}/dairy/api/role/client/${clientId}?page=${page}&limit=${limit}`,
+      "role_id",
+      "role_name"
+    );
+
+    await loadDropdown(
+      `${baseUrl}/dairy/api/shift/client/${clientId}?page=${page}&limit=${limit}`,
+      "shift_id",
+      "shift_name"
+    );
+
+  });
+togglePassword.onclick=function(){
+  password.type = password.type==="password"?"text":"password";
+  this.classList.toggle("fa-eye-slash");
+};
+
+document.getElementById("createUserForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+
+  const selectedClientId = client_id.value;
+  if(!selectedClientId){
+    showToast("Please select client","error");
+    return;
+  }
+
+  const payload = {
+    first_name:first_name.value,
+    middle_name:middle_name.value,
+    last_name:last_name.value,
+    phone:phone.value,
+    email:email.value,
+    password:password.value,
+    gender:gender.value,
+    birth_date:birth_date.value,
+    address:address.value,
+    role_id:role_id.value,
+    shift_id:shift_id.value,
+    joining_date:joining_date.value
+  };
+
+  try{
+    const response = await fetch(`${baseUrl}/dairy/api/users/client/${selectedClientId}`,{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if(response.ok){
+      showToast("User created successfully","success");
+      this.reset();
+    }else{
+      showToast(result.message || "Failed creating user","error");
+    }
+
+  }catch(err){
+    showToast("Server error occurred","error");
+  }
+});
+</script>
+
+</body>
+</html>

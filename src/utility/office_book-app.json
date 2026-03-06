@@ -1,0 +1,14 @@
+{
+  "type": "service_account",
+  "project_id": "office-book-app-9e676",
+  "private_key_id": "43d3cf82b967b54aa3982ca8208044302b3a5e0b",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC4tgIFZA+KZAPO\n7LzfxDrvrOrOzM7TPIVWeu43FX6wIHHkCYHnDJJSF7KKKXv7+89XgmsvXFKtho/U\nX5hQ2QJJyxFFtWN9ubxAOEcfR7ze09kAIVbFv0YD3A64trIhF9O35cNiT7w3xKd8\nsCSS3R9jfOhRlhP8s2zC7AAf3+PxN9BgNnqYccy0BLrckr1iZnzRdFJ/UR093glK\nB1kdglyLgqvKiqMgTFfAkjVJNR40IOO/3esZUJumZOQYK6zoz3lV1Nnf/UL5A1Qt\n9V+EdBGKy8V4lVQA9oOSPN7B7MFV4VTxNJkVzq/s3F6rX9VcdOS9LRXdP0SKEfuc\ncUQ0ToSrAgMBAAECggEAJ1aQAKDqVGFvlDLEGO38VU4g5fElfURu61ecAzw/Mnh+\neP/zXAdH5FbqrdUe9DARXQRIGpqReyZk3GiNkm5dN+UZJRz39u9HIfA6aXWISnaY\nyRfQmKXfXfQQaJN0RWsDKq+y2G292qy1tO74oxSX2kLgYXvSfuehmrPTZPZ0X8tU\nHxRuK1ZdCtwX+q0C348346EDpWgGbX8VT4+1y330ZwYj3iMbevHDnxFoewOu2Snn\nODz+euPizzT8litMz3prNTO/uaKrQt8JGXv+RgHhtsWA5JjeS31v6bO8Q2QL+ihN\n+WhKemBuL/1sL7Px+P5rdxeIruo8lS20aq5n4jtC6QKBgQDeF1oYFWcNhLXDvpX8\nuD4wwp7WW48prUz7G3LyK581i+ClUhvnhHCDXBut+Rvd1DXsUsJg8wALyPxsLwKJ\nF7KTJ/qx0ank5MzMfnM+gLrKIibWI1rQFMgKggV3SQogBNI6C3+gWvfnOXRsTgOY\nMftuOYq9ozFpOKlp/xK6hV9/uQKBgQDU6ZzyUAsK4Cmwer/EPW2OHgW6FtU9jbIs\noEJfdTdeaIbMqZaDX4eFsU3BN9R5SBspIPfxtRF2w1I5XSBRbUIVOPoeIE+zfCOa\nLF/0R6XzxOp0dksWuHRdVB9qDlf2Y7KnIbcQiwZQhTFgu1IjhpiZJHz6aVb3Lh1G\nkFdKskvxgwKBgHC7Rb4HzyFrhZ/wc82t79NsVpfULd0n3HVxv2zxe4UAlW0VOpjP\n/xSOgnZShjSZbS2h7IytjA5vXMHFMvJHlxtfJb9w/13yTYpXfUPyr92+bBwyIfyR\nL+E1knS0HHGYQOW5xHSu+DrkTRZUmzp71HZkuun7li8k1cm58dW/sXPxAoGBALGD\nqTA6XkqOBRQ384T5Nktkap/xg47TgfdFErGl+CkFe0ZOKsiTsFleL5bmJoeL/+E1\ntKPYtJvRU8+x/k0FjDBHlfniNLFP0hsr3kC8L/fjeRrqucZSuepKRfrVxK8QBpbk\nPE5Vq0kdE8MzytMF2FrumijqBPEHiK8Zjz4fE8RjAoGBANSFEhie5NHFUOLvX5IW\n+IjtEUYAJ9RA8UZLzcbR1ds3VW9gMpnN+Otw/pgE42JEUZ7fNmsAlWbqIl5LDet4\nfyMJYozF7OCcs+aRkvfdXBU6sqpt4CusM2EeuG20xiqnriYCgmOhS/E0sgCKgzeO\nbxgZgUs6qGMuHqgiChDu3t28\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@office-book-app-9e676.iam.gserviceaccount.com",
+  "client_id": "114711632265880779474",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40office-book-app-9e676.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
+
